@@ -203,7 +203,7 @@
     },
     {
       "file": "app/planet-shaders.ts",
-      "sha256": "3604359ccc8886b1bcc98140008faafa3984737b1c759504cc2856f55120b942",
+      "sha256": "787d28b688a9f6219890ef37674b9e4e6451fa9d35aaaf5e0a9b068ca4c14b66",
       "components": [],
       "supportReason": "GLSL sphere, geographic line and analytic point-sprite sources owned by the canonical night-map renderer."
     },
