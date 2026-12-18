@@ -31,7 +31,13 @@ void main() {
   vec2 q=(p-uCenter)/uRadius;
   float sphere=dot(q,q);
   vec3 color=vec3(.001,.004,.009);
-  color+=step(.9984,hash(floor(p*520.0)))*vec3(.5,.7,.95);
+  // Sparse stars: one per lit cell at a random spot inside it, round and soft, mostly dim with a few brighter ones.
+  vec2 cell=floor(p*60.0);
+  if(hash(cell)>.988) {
+    float bright=pow(hash(cell+5.3),3.0);
+    float d=length(fract(p*60.0)-(vec2(hash(cell+1.7),hash(cell+3.1))*.8+.1));
+    color+=smoothstep(.07+.1*bright,0.0,d)*(.18+.62*bright)*vec3(.78,.85,1.0);
+  }
   if(sphere<=1.0) {
     vec3 normal=vec3(q,sqrt(max(0.0,1.0-sphere)));
     vec3 world=rotateY(rotateX(normal,uLatitude),uLongitude);
